@@ -94,7 +94,12 @@ function draw() {
       pop();
 
       push();
-      beginShape();
+      // beginShape();
+      let controlPointOffset = 100;
+      let prevX = cos(0) * radius;
+      let prevY = sin(0) * radius;
+      let prevCpx = cos(0) * (radius + controlPointOffset);
+      let prevCpy = sin(0) * (radius + controlPointOffset);
       noFill();
       if (a === colourSelect) {
         stroke(highlight);
@@ -106,10 +111,20 @@ function draw() {
       for (let i = 0; i < PI * 2; i += (PI * 2) / (a + 1)) {
         x = cos(i) * radius;
         y = sin(i) * radius;
+        cpx = cos(i) * (radius + controlPointOffset);
+        cpy = sin(i) * (radius + controlPointOffset);
         stroke(0 + a);
-        vertex(x, y);
+        // vertex(x, y);
+        // line(prevX, prevY, x, y);
+        curve(prevCpx, prevCpy, prevX, prevY, x, y, cpx, cpy);
+        prevX = x;
+        prevY = y;
+        prevCpx = cpx;
+        prevCpy = cpy;
       }
-      endShape(CLOSE);
+      // line(x, y, cos(0) * radius, sin(0) * radius);
+      curve(cpx, cpy, x, y, cos(0) * radius, sin(0) * radius, cos(0) * (radius + controlPointOffset), sin(0) * (radius + controlPointOffset));
+      // endShape(CLOSE);
       pop();
     }
   }
